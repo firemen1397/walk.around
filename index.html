@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐾 走走｜2027 沖繩 5天4夜小狗旅遊計畫</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          boxShadow: {
+            'neo': '4px 4px 0px 0px #4A5B6B',
+            'neo-sm': '3px 3px 0px 0px #4A5B6B',
+            'neo-dark': '3px 3px 0px 0px #232830',
+            'neo-sky': '4px 4px 0px 0px #708291',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 隱藏水平捲軸但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 可愛小狗搖尾巴與跳躍動畫 */
+    @keyframes wagTail {
+      0%, 100% { transform: rotate(-12deg); }
+      50% { transform: rotate(22deg); }
+    }
+    @keyframes dogBounce {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-7px); }
+    }
+    @keyframes floatHeart {
+      0% { opacity: 0; transform: translateY(4px) scale(0.6); }
+      40% { opacity: 1; transform: translateY(-10px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-24px) scale(0.9); }
+    }
+
+    .dog-tail {
+      transform-origin: 48px 92px;
+      animation: wagTail 1.4s ease-in-out infinite;
+    }
+    .dog-happy .dog-tail {
+      animation: wagTail 0.25s ease-in-out infinite;
+    }
+    .dog-happy .dog-body-group {
+      animation: dogBounce 0.45s ease-in-out 2;
+    }
+    .heart-pop {
+      animation: floatHeart 1.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#D5DAE0] text-[#232830] antialiased selection:bg-[#8B9EB0] selection:text-[#232830]">
+
+  <!-- Toast 提示訊息框 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-2 w-[90%] max-w-sm">
+    <div class="bg-[#2B313A] text-[#E4E8EC] border-2 border-[#8B9EB0] px-4 py-3 rounded-2xl shadow-neo-sky text-sm font-bold flex items-center justify-center gap-2.5">
+      <span id="toast-emoji">🐾</span>
+      <span id="toast-msg">汪！操作成功</span>
+    </div>
+  </div>
+
+  <!-- 頂部 Hero 區塊：低飽和霧灰、灰藍、深炭黑可愛小狗風格 -->
+  <header class="bg-[#2B313A] text-[#E4E8EC] border-b-4 border-[#232830] relative overflow-hidden">
+    <div class="absolute top-3 right-6 text-[#E4E8EC]/10 text-4xl select-none pointer-events-none">🐾</div>
+    <div class="absolute bottom-3 left-6 text-[#8B9EB0]/15 text-3xl select-none pointer-events-none">🦴</div>
+
+    <div class="max-w-3xl mx-auto px-4 py-6 sm:py-8 relative z-10">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-5">
+        
+        <!-- 左側：小狗吉祥物 + 標題 -->
+        <div class="flex items-center gap-4 w-full sm:w-auto">
+          <!-- 可愛灰黑色垂耳小狗（戴霧藍色領巾）SVG 吉祥物 -->
+          <div id="dog-mascot" onclick="petTheDog()" role="button" tabindex="0" aria-label="點擊摸摸小狗"
+            class="relative shrink-0 cursor-pointer select-none group bg-[#B8C0C9] border-[3px] border-[#232830] rounded-3xl p-1.5 shadow-neo-sky active:translate-x-0.5 active:translate-y-0.5 transition-transform">
+            
+            <div id="dog-hearts" class="absolute -top-4 right-1 pointer-events-none text-lg font-bold text-[#8B9EB0]"></div>
+
+            <svg class="w-20 h-20 sm:w-24 sm:h-24 overflow-visible" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- 搖擺的灰黑色尾巴 -->
+              <path class="dog-tail" d="M46 92 C 28 84, 24 68, 34 62 C 40 58, 46 70, 50 86 Z" fill="#464E59" stroke="#232830" stroke-width="3.5" stroke-linejoin="round"/>
+              
+              <g class="dog-body-group">
+                <!-- 小狗身體 (低飽和冷灰) -->
+                <path d="M42 78 C 38 96, 36 108, 44 112 L 78 112 C 86 108, 84 96, 80 78 Z" fill="#8C949E" stroke="#232830" stroke-width="3.5" stroke-linejoin="round"/>
+                <!-- 肚皮淺霧灰斑塊 -->
+                <path d="M52 84 C 50 96, 50 106, 54 110 L 68 110 C 72 106, 72 96, 70 84 Z" fill="#DCE0E5"/>
+
+                <!-- 霧灰藍領巾 + 鈴鐺 -->
+                <path d="M42 74 Q 61 84 80 74 L 77 84 Q 61 93 45 84 Z" fill="#566C7E" stroke="#232830" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M55 83 L 61 95 L 67 83 Z" fill="#465A6A" stroke="#232830" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="61" cy="85" r="4" fill="#8B9EB0" stroke="#232830" stroke-width="2.5"/>
+
+                <!-- 左垂耳 (柔和炭黑) -->
+                <path d="M35 34 C 20 38, 16 62, 26 70 C 33 74, 39 62, 40 46 Z" fill="#323943" stroke="#232830" stroke-width="3.5" stroke-linejoin="round"/>
+                <!-- 右垂耳 (柔和炭黑) -->
+                <path d="M87 34 C 102 38, 106 62, 96 70 C 89 74, 83 62, 82 46 Z" fill="#323943" stroke="#232830" stroke-width="3.5" stroke-linejoin="round"/>
+
+                <!-- 小狗圓臉 (柔和鴿灰) -->
+                <rect x="33" y="24" width="56" height="52" rx="25" fill="#B8C0C9" stroke="#232830" stroke-width="3.5"/>
+                
+                <!-- 右眼周圍深灰斑塊 -->
+                <ellipse cx="73" cy="46" rx="11" ry="12" fill="#464E59"/>
+
+                <!-- 眉毛 -->
+                <path d="M44 36 Q 48 33 52 36" stroke="#232830" stroke-width="3" stroke-linecap="round"/>
+                <path d="M70 36 Q 74 33 78 36" stroke="#DCE0E5" stroke-width="2.5" stroke-linecap="round"/>
+
+                <!-- 眼睛 -->
+                <circle cx="48" cy="46" r="4.5" fill="#232830"/>
+                <circle cx="46.5" cy="44.5" r="1.5" fill="#E4E8EC"/>
+                <circle cx="74" cy="46" r="4.5" fill="#232830"/>
+                <circle cx="72.5" cy="44.5" r="1.5" fill="#E4E8EC"/>
+
+                <!-- 淺霧灰口鼻區 -->
+                <ellipse cx="61" cy="59" rx="14" ry="10" fill="#DCE0E5" stroke="#232830" stroke-width="2.5"/>
+                <!-- 黑亮小鼻子 -->
+                <ellipse cx="61" cy="55" rx="5.5" ry="3.8" fill="#232830"/>
+                <ellipse cx="59.5" cy="54" rx="1.8" ry="1" fill="#8C949E"/>
+
+                <!-- 開心微笑嘴巴 + 霧藍小舌頭 -->
+                <path d="M53 62 Q 57 66 61 61 Q 65 66 69 62" stroke="#232830" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                <path d="M58 63.5 C 58 69, 64 69, 64 63.5" fill="#8B9EB0" stroke="#232830" stroke-width="2.2"/>
+              </g>
+            </svg>
+            <span class="block text-center text-[10px] font-extrabold text-[#232830] bg-[#8B9EB0] border border-[#232830] rounded-full px-1.5 py-0.2 -mt-1">
+              點我摸摸🐾
+            </span>
+          </div>
+
+          <!-- 標題與小狗對話氣泡 -->
+          <div class="flex-1 min-w-0">
+            <div class="inline-flex items-center gap-1.5 bg-[#566C7E] text-[#E4E8EC] border-2 border-[#232830] px-2.5 py-0.5 rounded-full text-xs font-bold mb-1.5 shadow-neo-dark">
+              <span id="header-date-badge">🦴 2027/01/28 – 02/01 ・ 5天4夜</span>
+            </div>
+            <h1 id="header-main-title" class="text-xl sm:text-2xl font-black tracking-tight text-[#E4E8EC] leading-snug">
+              走走｜沖繩小狗旅遊計畫
+            </h1>
+            <div id="dog-speech" class="mt-2 bg-[#DCE0E5] text-[#232830] border-2 border-[#232830] rounded-xl px-3 py-1.5 text-xs font-bold relative">
+              🐾 汪！點擊左邊小狗，領取旅遊小提醒！
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：踩點進度儀表板 -->
+        <div class="w-full sm:w-auto bg-[#232830] border-2 border-[#708291] rounded-2xl px-4 py-3 flex sm:flex-col items-center justify-between sm:justify-center gap-2 shrink-0">
+          <div class="text-xs font-bold text-[#B8C2CC] flex items-center gap-1">
+            <span>🐾 踩點進度</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span class="text-xl font-black text-[#9EB0C0]" id="progress-percent">0%</span>
+            <span class="text-xs font-bold text-[#88929E]">(<span id="completed-count">0</span>/<span id="total-count">0</span>)</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- 0. 「走走」Google 試算表全分頁行程切換列 -->
+    <section class="bg-[#E4E8EC] rounded-3xl border-[3px] border-[#232830] shadow-neo p-3.5 space-y-2.5">
+      <div class="flex items-center justify-between px-1">
+        <span class="text-xs font-black text-[#232830] flex items-center gap-1.5">
+          <span>🗂️</span>
+          <span>「走走」試算表分頁切換（共 7 趟旅程）</span>
+        </span>
+        <span class="text-[11px] font-bold text-[#545D68]">左右滑動切換旅程</span>
+      </div>
+      <div id="trip-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    </section>
+
+    <!-- 1. 重要資訊置頂卡片 (可收合/展開，隨不同旅程動態切換) -->
+    <section id="booking-section" class="bg-[#E4E8EC] rounded-3xl border-[3px] border-[#232830] shadow-neo overflow-hidden">
+      <button onclick="toggleBookings()" class="w-full px-4 py-3.5 flex items-center justify-between bg-[#C4CBD3]/70 hover:bg-[#C4CBD3] transition-colors text-left">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-2xl bg-[#566C7E] text-[#E4E8EC] border-2 border-[#232830] flex items-center justify-center font-bold text-base shrink-0">
+            🦴
+          </span>
+          <div>
+            <h2 id="booking-header-title" class="font-black text-[#232830] text-base">重要預訂總覽（航班・租車・住宿）</h2>
+            <p id="booking-header-sub" class="text-xs font-semibold text-[#545D68]">點擊展開/收合・內附預約碼一鍵複製與地圖</p>
+          </div>
+        </div>
+        <span id="booking-chevron" class="w-8 h-8 rounded-xl bg-[#E4E8EC] border-2 border-[#232830] flex items-center justify-center text-[#232830] transition-transform duration-200 shrink-0">
+          <i class="fa-solid fa-chevron-up text-xs"></i>
+        </span>
+      </button>
+
+      <div id="booking-content" class="p-4 border-t-[3px] border-[#232830] grid grid-cols-1 md:grid-cols-2 gap-3.5 bg-[#D5DAE0]"></div>
+    </section>
+
+    <!-- 2. 分天頁籤 + 分類篩選與新增按鈕 -->
+    <section class="space-y-3">
+      <!-- 分天水平滑動頁籤（已移除「全部5天」，預設顯示單天更精簡） -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" id="day-tabs"></div>
+
+      <!-- 篩選與新增操作列 -->
+      <div class="bg-[#E4E8EC] p-3.5 rounded-2xl border-[3px] border-[#232830] shadow-neo-sm flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+        <div class="flex gap-2 flex-1">
+          <!-- 關鍵字搜尋 -->
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#545D68] text-xs"></i>
+            <input type="text" id="search-input" oninput="renderItinerary()" placeholder="搜尋景點、美食、備註..."
+              class="w-full pl-9 pr-3 py-2.5 text-sm font-semibold text-[#232830] placeholder:text-[#6C7580] bg-[#DCE0E5] border-2 border-[#232830] rounded-xl focus:outline-none focus:bg-[#ECEFF2] focus:border-[#566C7E]" />
+          </div>
+          <!-- 分類篩選 -->
+          <select id="category-filter" onchange="renderItinerary()"
+            class="px-3 py-2.5 text-sm font-extrabold bg-[#DCE0E5] border-2 border-[#232830] rounded-xl focus:outline-none focus:border-[#566C7E] text-[#232830] shrink-0">
+            <option value="ALL">🦴 全部分類</option>
+            <option value="交通">🚗 交通</option>
+            <option value="景點">🏝️ 景點</option>
+            <option value="美食">🍽️ 美食</option>
+            <option value="住宿">🏨 住宿</option>
+            <option value="口袋">📌 口袋備選</option>
+          </select>
+        </div>
+
+        <button onclick="openItemModal()"
+          class="bg-[#566C7E] hover:bg-[#465A6A] active:translate-y-0.5 text-[#E4E8EC] border-2 border-[#232830] px-4 py-2.5 rounded-xl text-sm font-extrabold shadow-neo-dark transition-all flex items-center justify-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-plus"></i>
+          <span>新增行程項目</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. 狗腳印時間軸行程卡片區 -->
+    <section id="itinerary-container" class="space-y-6"></section>
+
+    <!-- 4. 底部資料管理列 -->
+    <footer class="pt-3 pb-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-bold text-[#545D68] border-t-2 border-[#B0B8C2]">
+      <div class="flex items-center gap-1.5 text-center sm:text-left">
+        <span>🐾</span>
+        <span>所有勾選與討論備註皆自動儲存在瀏覽器中</span>
+      </div>
+      <button onclick="openResetModal()"
+        class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#E4E8EC] hover:bg-[#C4CBD3] text-[#232830] font-extrabold border-2 border-[#232830] shadow-neo-sm transition-colors flex items-center justify-center gap-1.5">
+        <i class="fa-solid fa-rotate-left text-[#566C7E]"></i>
+        <span>重置此旅程為預設值</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- 新增 / 編輯行程 Modal -->
+  <div id="item-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#232830]/75 backdrop-blur-sm p-4">
+    <div class="bg-[#E4E8EC] rounded-3xl border-[3px] border-[#232830] shadow-neo max-w-md w-full overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#2B313A] text-[#E4E8EC] border-b-[3px] border-[#232830] flex items-center justify-between">
+        <h3 id="modal-title" class="font-black text-base flex items-center gap-2">
+          <span>🐾</span><span>新增行程項目</span>
+        </h3>
+        <button onclick="closeItemModal()" class="w-8 h-8 rounded-xl bg-[#E4E8EC]/10 hover:bg-[#E4E8EC]/20 flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="item-form" onsubmit="saveItem(event)" class="p-5 space-y-4 bg-[#D5DAE0]">
+        <input type="hidden" id="edit-item-id" />
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-[#232830] mb-1">分頁 / 天數</label>
+            <select id="item-day" class="w-full px-3 py-2.5 text-sm font-bold text-[#232830] bg-[#E4E8EC] border-2 border-[#232830] rounded-xl focus:outline-none focus:border-[#566C7E]"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-[#232830] mb-1">分類</label>
+            <select id="item-category" class="w-full px-3 py-2.5 text-sm font-bold text-[#232830] bg-[#E4E8EC] border-2 border-[#232830] rounded-xl focus:outline-none focus:border-[#566C7E]">
+              <option value="景點">🏝️ 景點</option>
+              <option value="美食">🍽️ 美食</option>
+              <option value="交通">🚗 交通</option>
+              <option value="住宿">🏨 住宿</option>
+              <option value="口袋">📌 口袋備選</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-1">
+            <label class="block text-xs font-extrabold text-[#232830] mb-1">時間 / 標籤</label>
+            <input type="text" id="item-time" required placeholder="例如 14:30" class="w-full px-3 py-2.5 text-sm font-bold text-[#232830] placeholder:text-[#6C7580] bg-[#E4E8EC] border-2 border-[#232830] rounded-xl focus:outline-none focus:border-[#566C7E]" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-extrabold text-[#232830] mb-1">行程名稱</label>
+            <input type="text" id="item-title" required placeholder="輸入景點或餐廳名稱" class="w-full px-3 py-2.5 text-sm font-bold text-[#232830] placeholder:text-[#6C7580] bg-[#E4E8EC] border-2 border-[#232830] rounded-xl focus:outline-none focus:border-[#566C7E]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-[#232830] mb-1">Google Maps 網址（選填）</label>
+          <input type="url" id="item-map" placeholder="https://maps.app.goo.gl/..." class="w-full px-3 py-2.5 text-sm font-semibold text-[#232830] placeholder:text-[#6C7580] bg-[#E4E8EC] border-2 border-[#232830] rounded-xl focus:outline-none focus:border-[#566C7E]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold text-[#232830] mb-1">情侶討論備註（選填）</label>
+          <textarea id="item-note" rows="3" placeholder="記錄想吃的餐點、停車位或小提醒..." class="w-full px-3 py-2.5 text-sm font-semibold text-[#232830] placeholder:text-[#6C7580] bg-[#E4E8EC] border-2 border-[#232830] rounded-xl focus:outline-none focus:border-[#566C7E]"></textarea>
+        </div>
+
+        <div class="pt-1 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeItemModal()" class="px-4 py-2.5 text-sm font-extrabold text-[#232830] bg-[#E4E8EC] hover:bg-[#C4CBD3] border-2 border-[#232830] rounded-xl transition-colors">取消</button>
+          <button type="submit" class="px-5 py-2.5 text-sm font-extrabold text-[#E4E8EC] bg-[#566C7E] hover:bg-[#465A6A] border-2 border-[#232830] rounded-xl shadow-neo-dark transition-colors">儲存行程</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 重置確認 Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#232830]/75 backdrop-blur-sm p-4">
+    <div class="bg-[#E4E8EC] rounded-3xl border-[3px] border-[#232830] shadow-neo max-w-sm w-full p-5 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-[#8B9EB0] border-2 border-[#232830] flex items-center justify-center text-xl shrink-0">
+          🐶
+        </div>
+        <h3 class="font-black text-base text-[#232830]">確定要重置此旅程嗎？</h3>
+      </div>
+      <p class="text-sm font-semibold text-[#545D68] leading-relaxed">
+        這會清除目前這趟旅程的自訂項目、修改過的備註與 🐾 踩點打勾紀錄，並還原成試算表預設資料喔！
+      </p>
+      <div class="flex justify-end gap-2.5 pt-1">
+        <button onclick="closeResetModal()" class="px-4 py-2.5 text-sm font-extrabold text-[#232830] bg-[#DCE0E5] hover:bg-[#C4CBD3] border-2 border-[#232830] rounded-xl">先不要</button>
+        <button onclick="confirmReset()" class="px-4 py-2.5 text-sm font-extrabold text-[#E4E8EC] bg-[#2B313A] hover:bg-[#232830] border-2 border-[#232830] rounded-xl">確認重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 小狗隨機旅遊小提醒
+    const DOG_TIPS = [
+      '汪！1月底沖繩海邊風吹起來涼涼的，記得幫女朋友帶防風外套喔！🧥',
+      '汪嗚～歌町站 DFS 取車要帶「台灣駕照正本＋日文譯本＋護照」缺一不可！🪪',
+      '上方可以直接切換你「走走」試算表裡的沖繩、高雄、宜蘭花蓮、木柵、台中等 7 個分頁喔！🗂️',
+      '八重岳有 7,000 株寒緋櫻，開車就能穿越粉紅櫻花隧道，超適合拍照！🌸',
+      '木柵動物園記得 09:00 一入園就先抽熊貓館預約券，搭遊客列車從鳥園往下逛最省力！🐼',
+      '摸摸頭好開心！每一趟走走小旅行都要玩得超愉快～🐾'
+    ];
+    let dogTipIdx = 0;
+
+    function petTheDog() {
+      const mascot = document.getElementById('dog-mascot');
+      const speech = document.getElementById('dog-speech');
+      const hearts = document.getElementById('dog-hearts');
+
+      mascot.classList.remove('dog-happy');
+      void mascot.offsetWidth;
+      mascot.classList.add('dog-happy');
+
+      const heartEl = document.createElement('span');
+      heartEl.textContent = dogTipIdx % 2 === 0 ? '🦴' : '🐾';
+      heartEl.className = 'heart-pop inline-block';
+      hearts.innerHTML = '';
+      hearts.appendChild(heartEl);
+
+      speech.textContent = DOG_TIPS[dogTipIdx % DOG_TIPS.length];
+      dogTipIdx++;
+    }
+
+    // 低飽和度霧灰、灰藍、炭黑分類樣式對照表
+    const CATEGORY_STYLES = {
+      '交通': { icon: 'fa-car-side', bg: 'bg-[#39414D]', text: 'text-[#E4E8EC]', border: 'border-[#232830]' },
+      '景點': { icon: 'fa-camera-retro', bg: 'bg-[#566C7E]', text: 'text-[#E4E8EC]', border: 'border-[#232830]' },
+      '美食': { icon: 'fa-utensils', bg: 'bg-[#8B9EB0]', text: 'text-[#232830]', border: 'border-[#232830]' },
+      '住宿': { icon: 'fa-bed', bg: 'bg-[#C4CBD3]', text: 'text-[#232830]', border: 'border-[#232830]' },
+      '口袋': { icon: 'fa-bookmark', bg: 'bg-[#687685]', text: 'text-[#E4E8EC]', border: 'border-[#232830]' }
+    };
+
+    // 「走走」Google 試算表全 7 個分頁完整資料
+    const TRIPS_DB = {
+      'okinawa_1060128': {
+        tabLabel: '🏝️ 1060128沖繩',
+        title: '走走｜沖繩 5天4夜小狗旅遊計畫',
+        dateBadge: '🦴 2027/01/28 – 02/01 ・ 5天4夜',
+        bookingHeader: '重要預訂總覽（航班・租車・住宿）',
+        bookingSub: '點擊展開/收合・內附預約碼一鍵複製與地圖',
+        bookingsHtml: `
+          <div class="rounded-2xl border-2 border-[#232830] bg-[#E4E8EC] p-3.5 space-y-2.5 shadow-neo-sm">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#E4E8EC] bg-[#566C7E] border border-[#232830] px-2.5 py-1 rounded-xl">
+                <i class="fa-solid fa-plane"></i> 中華航空 China Airlines
+              </span>
+              <span class="text-xs font-extrabold text-[#2B313A] bg-[#C4CBD3] px-2 py-0.5 rounded-lg">早去晚回</span>
+            </div>
+            <div class="space-y-2 text-sm">
+              <div class="bg-[#DCE0E5] rounded-xl p-2.5 border-2 border-[#B0B8C2] flex items-center justify-between">
+                <div>
+                  <div class="text-[11px] font-bold text-[#545D68]">去程｜2027/01/28 (四)</div>
+                  <div class="font-extrabold text-[#232830]">08:10 桃園 <i class="fa-solid fa-arrow-right text-[#566C7E] mx-1 text-xs"></i> 10:50 那霸</div>
+                </div>
+                <span class="text-xs font-black px-2 py-1 rounded-lg bg-[#2B313A] text-[#9EB0C0]">CI120</span>
+              </div>
+              <div class="bg-[#DCE0E5] rounded-xl p-2.5 border-2 border-[#B0B8C2] flex items-center justify-between">
+                <div>
+                  <div class="text-[11px] font-bold text-[#545D68]">回程｜2027/02/01 (一)</div>
+                  <div class="font-extrabold text-[#232830]">20:25 那霸 <i class="fa-solid fa-arrow-right text-[#465A6A] mx-1 text-xs"></i> 21:05 桃園</div>
+                </div>
+                <span class="text-xs font-black px-2 py-1 rounded-lg bg-[#2B313A] text-[#9EB0C0]">CI123</span>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-2xl border-2 border-[#232830] bg-[#E4E8EC] p-3.5 space-y-2.5 shadow-neo-sm">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#232830] bg-[#8B9EB0] border border-[#232830] px-2.5 py-1 rounded-xl">
+                <i class="fa-solid fa-car"></i> Tabirai 租車（歌町站 DFS）
+              </span>
+              <a href="https://tc.tabirai.net/car/search/UserLogin.aspx?YNO=247287175" target="_blank" rel="noopener noreferrer"
+                class="text-xs font-extrabold text-[#465A6A] hover:underline flex items-center gap-1 py-1">
+                <span>開啟訂單</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between bg-[#DCE0E5] rounded-xl px-3 py-2 border-2 border-[#B0B8C2]">
+                <span class="text-xs font-bold text-[#545D68]">預約編號</span>
+                <div class="flex items-center gap-2">
+                  <code class="font-mono font-black text-sm text-[#232830] bg-[#E4E8EC] border border-[#232830] px-2 py-0.5 rounded-lg">df444e05</code>
+                  <button onclick="copyText('df444e05', '汪！已複製租車預約編號：df444e05')"
+                    class="text-xs bg-[#566C7E] hover:bg-[#465A6A] active:translate-y-0.5 text-[#E4E8EC] border-2 border-[#232830] px-3 py-1.5 rounded-xl font-extrabold transition-all flex items-center gap-1">
+                    <i class="fa-regular fa-copy"></i> 複製
+                  </button>
+                </div>
+              </div>
+              <div class="text-xs font-semibold text-[#353D47] space-y-1">
+                <div><span class="font-black text-[#232830]">取車：</span>01/28 (四) 12:30｜歌町站 DFS</div>
+                <div><span class="font-black text-[#232830]">還車：</span>01/30 (六) 17:00｜歌町站 DFS <span class="text-[#465A6A] font-extrabold">(先加滿油)</span></div>
+              </div>
+            </div>
+            <a href="https://maps.app.goo.gl/hqgSHDcfxfQ4E8UaA" target="_blank" rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-xs font-extrabold text-[#E4E8EC] bg-[#39414D] hover:bg-[#232830] border-2 border-[#232830] px-3.5 py-2 rounded-xl transition-colors">
+              <i class="fa-solid fa-location-dot text-[#9EB0C0]"></i> 歌町站 DFS 地圖導航
+            </a>
+          </div>
+          <div class="rounded-2xl border-2 border-[#232830] bg-[#E4E8EC] p-3.5 flex flex-col justify-between gap-2.5 shadow-neo-sm">
+            <div>
+              <span class="inline-block text-xs font-extrabold text-[#E4E8EC] bg-[#39414D] px-2.5 py-0.5 rounded-lg mb-1.5">🏨 Day 1–2 住宿（2 晚）</span>
+              <h3 class="font-black text-[#232830] text-base">美國村飯店</h3>
+              <p class="text-xs font-semibold text-[#545D68] mt-1">Check-in 15:00-21:00 ｜ Check-out 10:00</p>
+            </div>
+            <a href="https://maps.app.goo.gl/kxmpCS2FuPFX6F9w7" target="_blank" rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-1.5 text-xs font-extrabold text-[#E4E8EC] bg-[#566C7E] hover:bg-[#465A6A] border-2 border-[#232830] px-3.5 py-2.5 rounded-xl transition-colors">
+              <i class="fa-solid fa-map-location-dot"></i> 開啟 Google 地圖導航
+            </a>
+          </div>
+          <div class="rounded-2xl border-2 border-[#232830] bg-[#E4E8EC] p-3.5 flex flex-col justify-between gap-2.5 shadow-neo-sm">
+            <div>
+              <span class="inline-block text-xs font-extrabold text-[#E4E8EC] bg-[#39414D] px-2.5 py-0.5 rounded-lg mb-1.5">🏨 Day 3–4 住宿（2 晚）</span>
+              <h3 class="font-black text-[#232830] text-base">國際通飯店</h3>
+              <p class="text-xs font-semibold text-[#545D68] mt-1">Check-in 15:00-23:00 ｜ Check-out 11:00</p>
+            </div>
+            <a href="https://maps.app.goo.gl/sszy3sa4qRDgqQe66" target="_blank" rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-1.5 text-xs font-extrabold text-[#E4E8EC] bg-[#566C7E] hover:bg-[#465A6A] border-2 border-[#232830] px-3.5 py-2.5 rounded-xl transition-colors">
+              <i class="fa-solid fa-map-location-dot"></i> 開啟 Google 地圖導航
+            </a>
+          </div>
+        `,
+        days: {
+          1: { tab: 'Day 1・01/28', label: 'Day 1', date: '01/28 (四)', title: '抵達沖繩 ➔ 歌町取車 ➔ 萬座毛 ➔ 美國村' },
+          2: { tab: 'Day 2・01/29', label: 'Day 2', date: '01/29 (五)', title: '古宇利島 ➔ 水族館 ➔ 八重岳賞櫻 ➔ BANTA 夕陽' },
+          3: { tab: 'Day 3・01/30', label: 'Day 3', date: '01/30 (六)', title: '沖繩世界玉泉洞 ➔ 歌町還車 ➔ 國際通拉麵' },
+          4: { tab: 'Day 4・01/31', label: 'Day 4', date: '01/31 (日)', title: '單軌一日遊：首里城 ➔ 波上宮 ➔ 八重瀨賞櫻 ➔ 燒肉' },
+          5: { tab: 'Day 5・02/01', label: 'Day 5', date: '02/01 (一)', title: '豬肉蛋飯糰 ➔ 瀨長島看海夕陽 ➔ 晚班機返台' }
+        },
+        items: [
+          { id: 'ok-d1-1', day: 1, time: '08:10–10:50', title: '桃園機場 ➔ 那霸機場（華航 CI120）', category: '交通', map: '', note: '08:10 桃園第二航廈起飛，10:50 抵達那霸機場國際線。', completed: false },
+          { id: 'ok-d1-2', day: 1, time: '11:30', title: '單軌電車前往歌町站', category: '交通', map: '', note: '出關走 2 樓連通道至單軌站，直達歌町站（おもろまち）。', completed: false },
+          { id: 'ok-d1-3', day: 1, time: '12:30', title: '歌町站 DFS 取車（Tabirai 預約：df444e05）', category: '交通', map: 'https://maps.app.goo.gl/hqgSHDcfxfQ4E8UaA', note: '務必攜帶：台灣駕照正本、駕照日文譯本、護照。', completed: false },
+          { id: 'ok-d1-4', day: 1, time: '13:30', title: '炸豬排三明治', category: '美食', map: '', note: '取車後路過買個超人氣炸豬排三明治當午餐！', completed: false },
+          { id: 'ok-d1-5', day: 1, time: '15:00', title: '萬座毛', category: '景點', map: 'https://maps.app.goo.gl/DTTstHmn3YvASkB19', note: '沿平緩無障礙步道眺望象鼻海蝕崖與東海斷崖絕景，免下水。', completed: false },
+          { id: 'ok-d1-6', day: 1, time: '17:00', title: '美國村飯店 Check-in', category: '住宿', map: 'https://maps.app.goo.gl/kxmpCS2FuPFX6F9w7', note: '入住時間 15:00–21:00｜退房時間 10:00。旁有海濱步道可看夕陽。', completed: false },
+          { id: 'ok-d1-7', day: 1, time: '18:30', title: "Benson's 美式漢堡", category: '美食', map: 'https://maps.app.goo.gl/fjymJHXhwv2STqYNA', note: '美國村超人氣多汁美式熱狗堡與漢堡，晚上逛美式霓虹街區。', completed: false },
+          { id: 'ok-d2-1', day: 2, time: '09:30', title: '古宇利島（跨海大橋）', category: '景點', map: '', note: '開車駛過 2 公里跨海大橋，兩側都是超清澈的古宇利藍海水！', completed: false },
+          { id: 'ok-d2-2', day: 2, time: '11:30', title: '古宇利蝦蝦飯（KOURI SHRIMP）', category: '美食', map: 'https://maps.app.goo.gl/d4C6VmzV4uyG6THc9', note: '必吃蒜香奶油蝦蝦飯，坐在戶外露台邊看大橋海景邊吃。', completed: false },
+          { id: 'ok-d2-3', day: 2, time: '13:00', title: '今歸仁城遺址', category: '景點', map: 'https://maps.app.goo.gl/T4uE1dCrnfN8Tvyw6', note: '世界遺產古城牆搭配早期寒緋櫻，視野非常開闊。', completed: false },
+          { id: 'ok-d2-4', day: 2, time: '14:30', title: '美麗海水族館', category: '景點', map: 'https://maps.app.goo.gl/j7AUePG6tUuBaZ1R9', note: '全室內冷暖氣舒適環境，黑潮之海巨大水槽看鯨鯊與鬼蝠魟。', completed: false },
+          { id: 'ok-d2-5', day: 2, time: '16:30', title: '八重岳櫻之森公園', category: '景點', map: 'https://maps.app.goo.gl/ShVcgHQieAWhp6oN7', note: '全沖繩最多 7,000 株寒緋櫻！開車就能穿越粉紅櫻花隧道。', completed: false },
+          { id: 'ok-d2-6', day: 2, time: '17:45', title: '星野 BANTA CAFE 賞夕陽', category: '美食', map: 'https://maps.app.goo.gl/EnDdnt7fy1JQrskn6', note: '讀谷村絕美海崖咖啡廳，點杯飲料坐在躺椅看西海岸夕陽落海。', completed: false },
+          { id: 'ok-d2-7', day: 2, time: '19:30', title: '返回美國村飯店休息', category: '住宿', map: 'https://maps.app.goo.gl/kxmpCS2FuPFX6F9w7', note: '續住同一間飯店，免收拾行李！', completed: false },
+          { id: 'ok-d3-1', day: 3, time: '10:00', title: '美國村飯店 Check-out', category: '住宿', map: 'https://maps.app.goo.gl/kxmpCS2FuPFX6F9w7', note: '10:00 前退房，大行李直接放後車廂南下。', completed: false },
+          { id: 'ok-d3-2', day: 3, time: '11:30', title: '沖繩世界（文化王國＋玉泉洞）', category: '景點', map: 'https://maps.app.goo.gl/5PynT8YpNGqDDZBb7', note: '走訪恆溫 21 度百萬年玉泉洞鐘乳石奇景、看 Super Eisa 太鼓舞秀。', completed: false },
+          { id: 'ok-d3-3', day: 3, time: '16:15', title: '還車前加滿油（Regular 紅色油槍）', category: '交通', map: '', note: '在歌町站 DFS 附近加油站加滿油，記得索取收據給店員確認。', completed: false },
+          { id: 'ok-d3-4', day: 3, time: '17:00', title: '歌町站 DFS 還車', category: '交通', map: 'https://maps.app.goo.gl/hqgSHDcfxfQ4E8UaA', note: '順利結束自駕行程！之後兩天改用單軌電車與步行超輕鬆。', completed: false },
+          { id: 'ok-d3-5', day: 3, time: '17:30', title: '搭單軌電車前往國際通', category: '交通', map: '', note: '歌町站搭單軌電車到市區飯店放行李。', completed: false },
+          { id: 'ok-d3-6', day: 3, time: '18:00', title: '國際通飯店 Check-in', category: '住宿', map: 'https://maps.app.goo.gl/sszy3sa4qRDgqQe66', note: '入住時間 15:00–23:00｜退房時間 11:00。', completed: false },
+          { id: 'ok-d3-7', day: 3, time: '19:30', title: '國際通吃個拉麵＆逛街', category: '美食', map: '', note: '暖暮拉麵、琉家拉麵或康龍拉麵，順便逛國際通藥妝伴手禮。', completed: false },
+          { id: 'ok-d4-1', day: 4, time: '09:30', title: '購買單軌電車一日票', category: '交通', map: '', note: '24 小時制一日券，今天搭電車跑市區景點最划算！', completed: false },
+          { id: 'ok-d4-2', day: 4, time: '10:00', title: '首里城公園', category: '景點', map: 'https://maps.app.goo.gl/prk5o3mrDXo9BoVSA', note: '搭單軌至首里站，登高俯瞰那霸市容並參觀正殿木造復原工程。', completed: false },
+          { id: 'ok-d4-3', day: 4, time: '13:00', title: '波上宮', category: '景點', map: 'https://maps.app.goo.gl/ze1fnyQ66kShR4rF8', note: '懸崖上的海景神社！必求超可愛「書包御守」與健康御守。', completed: false },
+          { id: 'ok-d4-4', day: 4, time: '15:30', title: '八重瀨公園（賞櫻散步）', category: '景點', map: 'https://maps.app.goo.gl/42wUgvCZsgDms3Qw5', note: '南部知名賞櫻名所，大約 500 株寒緋櫻沿階梯盛開。', completed: false },
+          { id: 'ok-d4-5', day: 4, time: '19:00', title: '沖繩石垣牛／阿古豬燒肉大餐', category: '美食', map: '', note: '建議提前預約琉球の牛、燒肉本部牧場或敘敘苑。', completed: false },
+          { id: 'ok-d5-1', day: 5, time: '10:30', title: '國際通飯店 Check-out（寄放行李）', category: '住宿', map: 'https://maps.app.goo.gl/sszy3sa4qRDgqQe66', note: '11:00 前退房，大件行李先寄放在櫃檯。', completed: false },
+          { id: 'ok-d5-2', day: 5, time: '11:00', title: '炸蝦豬肉蛋飯糰（ポークたまごおにぎり）', category: '美食', map: '', note: '牧志市場本店現點現做，推薦炸蝦塔塔醬或苦瓜天婦羅口味。', completed: false },
+          { id: 'ok-d5-3', day: 5, time: '14:00', title: '瀨長島 Umikaji Terrace', category: '景點', map: 'https://maps.app.goo.gl/4N4vx67esJcjC9f68', note: '純白地中海階梯露台，吃幸福鬆餅、吹海風看飛機起降與夕陽！', completed: false },
+          { id: 'ok-d5-4', day: 5, time: '18:00', title: '那霸機場 ➔ 桃園機場（華航 CI123）', category: '交通', map: '', note: '瀨長島搭計程車約 10 分鐘直達機場！20:25 起飛、21:05 抵台。', completed: false }
+        ]
+      },
+
+      'kaohsiung_1051025': {
+        tabLabel: '🎡 1051025高雄',
+        title: '走走｜高雄 3天2夜海港美食計畫',
+        dateBadge: '🦴 10/25 – 10/27 ・ 3天2夜',
+        bookingHeader: '高雄住宿 ＆ 停車備忘',
+        bookingSub: '點擊展開/收合・內附住宿地圖與停車規則',
+        bookingsHtml: `
+          <div class="rounded-2xl border-2 border-[#232830] bg-[#E4E8EC] p-3.5 space-y-2 shadow-neo-sm md:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-block text-xs font-extrabold text-[#E4E8EC] bg-[#39414D] px-2.5 py-1 rounded-lg">🏨 高雄住宿資訊</span>
+              <a href="https://maps.app.goo.gl/ugLwB4Nfbh3d8U75A" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#E4E8EC] bg-[#566C7E] hover:bg-[#465A6A] border-2 border-[#232830] px-3 py-1.5 rounded-xl">
+                <i class="fa-solid fa-map-location-dot"></i> 開啟住宿地圖
+              </a>
+            </div>
+            <div class="text-xs font-semibold text-[#353D47] space-y-1 bg-[#DCE0E5] p-3 rounded-xl border-2 border-[#B0B8C2]">
+              <div><span class="font-black text-[#232830]">入住 / 退房：</span>入住 14:00–23:00 ｜ 退房 12:00</div>
+              <div><span class="font-black text-[#232830]">停車規則：</span>每日 16:00–隔日 12:00 收費 $100（記得先辦入住再停車！）</div>
+              <div><span class="font-black text-[#232830]">在地線報：</span>看小胖有沒有回高雄：有！</div>
+            </div>
+          </div>
+        `,
+        days: {
+          1: { tab: 'Day 1', label: 'Day 1', date: '10/25', title: '早起衝高雄 ➔ 龍虎塔 ➔ 鹽埕美食 ➔ 駁二小島茶酒' },
+          2: { tab: 'Day 2', label: 'Day 2', date: '10/26', title: '早午餐 ➔ 壽山動物園 ➔ 旗津渡輪 ➔ 夢時代碳佐麻里' },
+          3: { tab: 'Day 3', label: 'Day 3', date: '10/27', title: '丹丹早餐 ➔ 監理站 ➔ 科工館 ➔ 六姊回桃園' },
+          4: { tab: '📌 口袋美食景點', label: '口袋清單', date: '備選', title: '鹽埕宵夜、西子灣與高雄必吃備案清單' }
+        },
+        items: [
+          { id: 'kh-1', day: 1, time: '早起出發', title: '早起衝去高雄', category: '交通', map: '', note: '一路南下出發！', completed: false },
+          { id: 'kh-2', day: 1, time: '上午', title: '蓮池潭龍虎塔', category: '景點', map: 'https://maps.app.goo.gl/UDjSZ8VXoeEpMcdu5', note: '記得龍口進、虎口出趨吉避凶！', completed: false },
+          { id: 'kh-3', day: 1, time: '午餐', title: '鴨肉珍', category: '美食', map: 'https://maps.app.goo.gl/qMVukJaQfXnjXfSN9', note: '正餐，在鹽埕區範圍內，算滿好吃的在地老店。', completed: false },
+          { id: 'kh-4', day: 1, time: '下午茶', title: '御典茶', category: '美食', map: '', note: '鹽埕必喝蒙古奶茶加免費珍珠粉角！', completed: false },
+          { id: 'kh-5', day: 1, time: '傍晚', title: '駁二藝術特區 / 大港橋', category: '景點', map: 'https://maps.app.goo.gl/HhbKJDbTasVGXXBR9', note: '大港橋每日 15:00 有旋轉開合秀。', completed: false },
+          { id: 'kh-6', day: 1, time: '晚上', title: '小島茶酒', category: '美食', map: 'https://maps.app.goo.gl/gKDmMFvw2MJPeAXJ9', note: '營業時間 20:00–03:00，特色茶酒微醺。', completed: false },
+          { id: 'kh-7', day: 2, time: '早餐', title: '喬的義百種料理', category: '美食', map: '', note: '開啟第二天早午餐。', completed: false },
+          { id: 'kh-8', day: 2, time: '上午', title: '壽山動物園', category: '景點', map: 'https://maps.app.goo.gl/cN8yFaUSmwMcgbcS7', note: '09:00–17:00（週一休），空中廊道看動物。', completed: false },
+          { id: 'kh-9', day: 2, time: '下午', title: '旗津老街 ＆ 旗津星空隧道', category: '景點', map: '', note: '搭渡輪吹海風、逛旗津老街與星空隧道。', completed: false },
+          { id: 'kh-10', day: 2, time: '點心', title: '渡船頭海之冰', category: '美食', map: 'https://maps.app.goo.gl/GCKJpujwqPbEEGRp6', note: '大碗公水果冰消暑！', completed: false },
+          { id: 'kh-11', day: 2, time: '晚餐', title: '夢時代 / 碳佐麻里精品燒肉', category: '美食', map: 'https://maps.app.goo.gl/uoPTp652WSjXR5gF8', note: '燒肉南霸天，記得提前訂位。', completed: false },
+          { id: 'kh-12', day: 3, time: '早餐', title: '丹丹漢堡', category: '美食', map: '', note: '南部限定速食神店，麵線羹配炸雞！', completed: false },
+          { id: 'kh-13', day: 3, time: '上午', title: '高雄監理站', category: '交通', map: '', note: '辦理相關手續。', completed: false },
+          { id: 'kh-14', day: 3, time: '下午', title: '國立科學工藝博物館（科工館）', category: '景點', map: 'https://maps.app.goo.gl/2R1CvZVGqQrTu7qp8', note: '09:00–17:00（週一休），室內吹冷氣逛展。', completed: false },
+          { id: 'kh-15', day: 3, time: '傍晚', title: '六姊傳統小吃 ➔ 回桃園', category: '美食', map: '', note: '吃完晚餐北上返回桃園。', completed: false },
+          { id: 'kh-16', day: 4, time: '口袋名單', title: '永心浮島', category: '口袋', map: 'https://maps.app.goo.gl/jCvHC7bNsiauoBUh9', note: '正餐還可以，網美店，在駁二的範圍內。', completed: false },
+          { id: 'kh-17', day: 4, time: '口袋名單', title: '五十年杏仁茶', category: '口袋', map: 'https://maps.app.goo.gl/rcwvBWTD6G7YHG43A', note: '宵夜，高雄在地朋友蠻喜歡夜衝的店。', completed: false },
+          { id: 'kh-18', day: 4, time: '口袋名單', title: '厚德福湯包麵食', category: '口袋', map: 'https://maps.app.goo.gl/LUe8Nb6xv9ovaBCA8', note: '飛餅與湯包名店。', completed: false },
+          { id: 'kh-19', day: 4, time: '口袋名單', title: '鹽埕埔夜市（週六限定）', category: '口袋', map: 'https://maps.app.goo.gl/GMf4cUbFLAGsFDe38', note: '週六 17:00–23:00。', completed: false },
+          { id: 'kh-20', day: 4, time: '口袋名單', title: '西子灣 / 愛河 / 光榮碼頭', category: '口袋', map: 'https://maps.app.goo.gl/aJ58W9a3WfrSxqQZ7', note: '看海夕陽與港灣散步備選。', completed: false }
+        ]
+      },
+
+      'yilan_hualien_1050827': {
+        tabLabel: '⛰️ 1050827宜花',
+        title: '走走｜宜蘭花蓮 2日精華順遊',
+        dateBadge: '🦴 08/27 – 08/28 ・ Day 3–4 段',
+        bookingHeader: '宜花行程 ＆ 交通備忘',
+        bookingSub: '點擊展開/收合',
+        bookingsHtml: `
+          <div class="rounded-2xl border-2 border-[#232830] bg-[#E4E8EC] p-3.5 shadow-neo-sm md:col-span-2 text-xs font-semibold text-[#353D47] space-y-1">
+            <div class="font-black text-[#232830] text-sm">🚗 回程路線提醒</div>
+            <div>Day 4 最後一站結束後，走「北宜坪林接國道五號」順暢返程，避開雪隧主線大塞車！</div>
+          </div>
+        `,
+        days: {
+          3: { tab: 'Day 3・花蓮段', label: 'Day 3', date: '08/27', title: '七星潭日出 ➔ 蛋餅 ➔ 渡小月 ➔ 潭酵天地 ➔ 真善美民宿' },
+          4: { tab: 'Day 4・返程段', label: 'Day 4', date: '08/28', title: '上旺 ➔ 涼心冰店 ➔ 尚好記 ➔ 北宜坪林接國五' }
+        },
+        items: [
+          { id: 'yh-1', day: 3, time: '清晨', title: '七星潭看日出', category: '景點', map: '', note: '早起在月牙灣海灘迎接太平洋第一道曙光。', completed: false },
+          { id: 'yh-2', day: 3, time: '早餐', title: '春日麵糊蛋餅', category: '美食', map: '', note: '古早味軟嫩麵糊蛋餅。', completed: false },
+          { id: 'yh-3', day: 3, time: '午餐', title: '渡小月餐廳', category: '美食', map: '', note: '經典國宴級蘭陽風味料理。', completed: false },
+          { id: 'yh-4', day: 3, time: '下午', title: '潭酵天地觀光工廠', category: '景點', map: '', note: '三層樓高透明旋轉溜滑梯與果醋試飲。', completed: false },
+          { id: 'yh-5', day: 3, time: '伴手禮', title: '玉品軒', category: '美食', map: '', note: '採買伴手禮點心。', completed: false },
+          { id: 'yh-6', day: 3, time: '住宿', title: '真善美民宿 Check-in', category: '住宿', map: '', note: '辦理民宿入住休息。', completed: false },
+          { id: 'yh-7', day: 3, time: '晚餐', title: '代烤燒肉晚餐', category: '美食', map: '', note: '專人代烤輕鬆吃燒肉！', completed: false },
+          { id: 'yh-8', day: 4, time: '上午', title: '上旺土雞城 / 特色料理', category: '美食', map: '', note: '享用美味合菜。', completed: false },
+          { id: 'yh-9', day: 4, time: '點心', title: '涼心冰店（黑店冰店）', category: '美食', map: '', note: '宜蘭老字號綿密花生冰、花豆冰。', completed: false },
+          { id: 'yh-10', day: 4, time: '採買', title: '尚好記', category: '美食', map: '', note: '帶點宜蘭名產回家。', completed: false },
+          { id: 'yh-11', day: 4, time: '返程', title: '北宜坪林接國五回程', category: '交通', map: '', note: '由坪林交流道上國五北返。', completed: false }
+        ]
+      },
+
+      'yilan_1050822': {
+        tabLabel: '🌿 1050822宜蘭',
+        title: '走走｜宜蘭 3天2夜親子療癒行',
+        dateBadge: '🦴 08/22 – 08/24 ・ 3天2夜',
+        bookingHeader: '住宿資訊（五號天空民宿）',
+        bookingSub: '點擊展開/收合',
+        bookingsHtml: `
+          <div class="rounded-2xl border-2 border-[#232830] bg-[#E4E8EC] p-3.5 shadow-neo-sm md:col-span-2 text-xs font-semibold text-[#353D47]">
+            <span class="inline-block text-xs font-extrabold text-[#E4E8EC] bg-[#39414D] px-2.5 py-0.5 rounded-lg mb-1">🏨 Day 1 住宿</span>
+            <div class="font-black text-[#232830] text-sm">五號天空民宿</div>
+          </div>
+        `,
+        days: {
+          1: { tab: 'Day 1', label: 'Day 1', date: '08/22', title: '10點出發 ➔ 上旺 ➔ 星夢森林劇場 ➔ 五號天空民宿 ➔ 羅東夜市' },
+          2: { tab: 'Day 2', label: 'Day 2', date: '08/23', title: '文昌炸醬麵 ➔ 芭樂冰淇淋 ➔ 潭酵天地 ➔ 蘭陽博物館 ➔ 武灶神' },
+          3: { tab: 'Day 3', label: 'Day 3', date: '08/24', title: 'Gather甜點 ➔ 向陽早午餐 ➔ 新月廣場 ➔ 北門蒜味肉羹' }
+        },
+        items: [
+          { id: 'yl8-1', day: 1, time: '10:00', title: '10點左右出發前往宜蘭', category: '交通', map: '', note: '悠閒出發不趕早。', completed: false },
+          { id: 'yl8-2', day: 1, time: '午餐', title: '上旺', category: '美食', map: '', note: '抵達宜蘭第一頓午餐。', completed: false },
+          { id: 'yl8-3', day: 1, time: '下午', title: '星夢森林劇場', category: '景點', map: '', note: '近距離餵食水豚、梅花鹿與羊駝超療癒！', completed: false },
+          { id: 'yl8-4', day: 1, time: '傍晚', title: '五號天空民宿 Check-in', category: '住宿', map: '', note: '先到民宿放行李休息。', completed: false },
+          { id: 'yl8-5', day: 1, time: '晚上', title: '羅東夜市逛街吃美食', category: '美食', map: '', note: '羊肉湯、三星蔥餅、包心粉圓。', completed: false },
+          { id: 'yl8-6', day: 2, time: '早餐', title: '文昌路炸醬麵', category: '美食', map: '', note: '宜蘭市超人氣濃郁炸醬麵配餛飩湯。', completed: false },
+          { id: 'yl8-7', day: 2, time: '點心', title: '芭樂冰淇淋', category: '美食', map: '', note: '清爽消暑特色冰品。', completed: false },
+          { id: 'yl8-8', day: 2, time: '上午', title: '潭酵天地', category: '景點', map: '', note: '室內觀光工廠吹冷氣。', completed: false },
+          { id: 'yl8-9', day: 2, time: '下午', title: '蘭陽博物館', category: '景點', map: '', note: '單面山幾何建築外觀必拍，館內認識宜蘭文化。', completed: false },
+          { id: 'yl8-10', day: 2, time: '晚餐', title: '武灶神', category: '美食', map: '', note: '晚餐大快朵頤。', completed: false },
+          { id: 'yl8-11', day: 3, time: '上午', title: 'Gather 食聚甜點', category: '美食', map: '', note: '超人氣千層蛋糕甜點店！', completed: false },
+          { id: 'yl8-12', day: 3, time: '早午餐', title: '向陽早午餐', category: '美食', map: '', note: '豐盛早午餐組合。', completed: false },
+          { id: 'yl8-13', day: 3, time: '下午', title: '蘭城新月廣場', category: '景點', map: '', note: '吹冷氣逛街採買。', completed: false },
+          { id: 'yl8-14', day: 3, time: '傍晚', title: '北門蒜味肉羹', category: '美食', map: '', note: '濃郁蒜香肉羹，吃完滿足回家。', completed: false }
+        ]
+      },
+
+      'yilan_1050627': {
+        tabLabel: '✨ 1050627宜蘭',
+        title: '走走｜宜蘭螢火蟲 ＆ 海岸線 2日遊',
+        dateBadge: '🦴 06/27 – 06/28 ・ 2天1夜',
+        bookingHeader: '住宿資訊（16:00入住 / 11:00退房）',
+        bookingSub: '點擊展開/收合・內附飯店 Google 地圖',
+        bookingsHtml: `
+          <div class="rounded-2xl border-2 border-[#232830] bg-[#E4E8EC] p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-neo-sm md:col-span-2">
+            <div>
+              <span class="inline-block text-xs font-extrabold text-[#E4E8EC] bg-[#39414D] px-2.5 py-0.5 rounded-lg mb-1">🏨 宜蘭飯店資訊（24h）</span>
+              <div class="text-xs font-semibold text-[#545D68]">16:00 入住 ｜ 11:00 退房</div>
+            </div>
+            <a href="https://maps.app.goo.gl/pUDH6w1N5exP7ZAF7" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#E4E8EC] bg-[#566C7E] hover:bg-[#465A6A] border-2 border-[#232830] px-3.5 py-2 rounded-xl">
+              <i class="fa-solid fa-map-location-dot"></i> 開啟飯店地圖
+            </a>
+          </div>
+        `,
+        days: {
+          1: { tab: 'Day 1', label: 'Day 1', date: '06/27', title: '10點出發 ➔ 蒜味肉羹 ➔ 清水地熱 ➔ 小礁溪螢火蟲 ➔ 空ㄟ農場' },
+          2: { tab: 'Day 2', label: 'Day 2', date: '06/28', title: '奕順軒 ➔ 蘭陽博物館 ➔ 春捲伯 ➔ 深澳鐵道自行車 ➔ 潮境公園' },
+          3: { tab: '📌 口袋備選', label: '口袋名單', date: '備選', title: '渭水之丘、湯圍溝、北門綠豆沙等備案清單' }
+        },
+        items: [
+          { id: 'yl6-1', day: 1, time: '10:00', title: '10點左右出發', category: '交通', map: '', note: '前往宜蘭！', completed: false },
+          { id: 'yl6-2', day: 1, time: '午餐', title: '神農包子 ＆ 阿娘給的蒜味肉羹', category: '美食', map: 'https://maps.app.goo.gl/FFgV8TCL95Z32cTc8', note: '09:00–17:30（禮拜日休）。', completed: false },
+          { id: 'yl6-3', day: 1, time: '下午', title: '清水地熱公園', category: '景點', map: 'https://maps.app.goo.gl/49RwAq3Dhjj46Sd19', note: '09:00–17:00，煮溫泉蛋與玉米筍。', completed: false },
+          { id: 'yl6-4', day: 1, time: '18:30', title: '小礁溪看螢火蟲', category: '景點', map: 'https://maps.app.goo.gl/C1wS5u53wsKD2Eis6', note: '16:00–20:00，備註：18:30 左右去很剛好！', completed: false },
+          { id: 'yl6-5', day: 1, time: '晚上', title: '空ㄟ農場看百萬夜景', category: '美食', map: 'https://maps.app.goo.gl/FgnfSJN6rcgpfDiQ8', note: '15:00–24:00，要搭接駁車，現場候位。', completed: false },
+          { id: 'yl6-6', day: 2, time: '上午', title: '奕順軒（切達乳酪狀元餅）', category: '美食', map: '', note: '早餐後買伴手禮切達乳酪狀元餅。', completed: false },
+          { id: 'yl6-7', day: 2, time: '中午', title: '蘭陽博物館 ＆ 春捲伯', category: '景點', map: 'https://maps.app.goo.gl/KrLge1uurMDpXBZY6', note: '春捲伯（10:00–17:00）：蝦餅尬韭菜春捲，頭城店。', completed: false },
+          { id: 'yl6-8', day: 2, time: '下午', title: '深澳鐵道自行車', category: '景點', map: 'https://maps.app.goo.gl/Kvg4u6SGzqWrYAQA9', note: '10:00–17:00，單程 30 分鐘，班次不多，要買來回票？', completed: false },
+          { id: 'yl6-9', day: 2, time: '傍晚', title: '潮境公園看海', category: '景點', map: 'https://maps.app.goo.gl/reHgZ3JQWkH9S4Kf8', note: '24h 開放，飛天掃帚裝置藝術與基隆嶼海景。', completed: false },
+          { id: 'yl6-10', day: 3, time: '口袋名單', title: '渭水之丘', category: '口袋', map: 'https://maps.app.goo.gl/ym9RGYHajQbowoh1A', note: '06:00–17:00，俯瞰蘭陽平原鷹石尖視角。', completed: false },
+          { id: 'yl6-11', day: 3, time: '口袋名單', title: '湯圍溝公園 / 重口味溫泉魚', category: '口袋', map: 'https://maps.app.goo.gl/Kt6HvuxXhQDSBFz88', note: '08:00–21:30。', completed: false },
+          { id: 'yl6-12', day: 3, time: '口袋名單', title: '香菜花生捲冰淇淋', category: '口袋', map: 'https://maps.app.goo.gl/n3TPBjSqbDYRWUBd8', note: '10:30–18:00。', completed: false },
+          { id: 'yl6-13', day: 3, time: '口袋名單', title: '北門綠豆沙牛乳大王', category: '口袋', map: 'https://maps.app.goo.gl/xApyNuagfTvtb9xJA', note: '10:00–17:00。', completed: false },
+          { id: 'yl6-14', day: 3, time: '口袋名單', title: '河濱台式漢堡 / 魚花', category: '口袋', map: 'https://maps.app.goo.gl/xS1YJQby19g6J3Xv5', note: '河濱台式漢堡 15:00–18:30｜魚花 11:00–19:00。', completed: false }
+        ]
+      },
+
+      'muzha_1050523': {
+        tabLabel: '🐼 1050523木柵',
+        title: '走走｜木柵動物園 ➔ 貓空纜車一日攻略',
+        dateBadge: '🦴 05/23 ・ 省力下坡＋夜間纜車動線',
+        bookingHeader: '木柵＆貓空關鍵省力攻略',
+        bookingSub: '點擊展開/收合',
+        bookingsHtml: `
+          <div class="rounded-2xl border-2 border-[#232830] bg-[#E4E8EC] p-3.5 shadow-neo-sm md:col-span-2 text-xs font-semibold text-[#353D47] space-y-1">
+            <div class="font-black text-[#232830] text-sm">💡 核心路線邏輯</div>
+            <div>① 08:30 準時停木柵機廠停車場 → ② 入園搭遊客列車直衝山頂「由高往低」逛最省力 → ③ 園內動物園南站直接搭貓纜上貓空 → ④ 晚上搭纜車下山直接叫 Uber 回停車場取車，不用擠捷運！</div>
+          </div>
+        `,
+        days: {
+          1: { tab: '木柵一日時間軸', label: '一日遊', date: '05/23', title: '木柵動物園 ➔ 貓空水晶纜車 ➔ 龍門客棧 ➔ 夜景下山' }
+        },
+        items: [
+          { id: 'mz-1', day: 1, time: '08:30', title: '木柵機廠停車場停車', category: '交通', map: '', note: '最晚 08:30 抵達，停好車搭捷運往動物園。週日晚到保證沒位子！', completed: false },
+          { id: 'mz-2', day: 1, time: '09:00', title: '動物園大門入園', category: '景點', map: '', note: '入園第一時間先掃「熊貓館預約券」，看準「穿山甲館」場次。', completed: false },
+          { id: 'mz-3', day: 1, time: '09:30', title: '搭乘園內遊客列車往山頂', category: '交通', map: '', note: '搭接駁車往鳥園站附近，省下 30 分鐘上坡體力，下雨也有遮雨棚。', completed: false },
+          { id: 'mz-4', day: 1, time: '10:00', title: '由高往低逛：企鵝館、鳥園、非洲區', category: '景點', map: '', note: '下坡走法最輕鬆，體力留給下午。', completed: false },
+          { id: 'mz-5', day: 1, time: '12:00', title: '進攻室內雙強館：穿山甲館 / 大貓熊館', category: '景點', map: '', note: '兩大全室內展館，躲雨、躲太陽、吹冷氣。', completed: false },
+          { id: 'mz-6', day: 1, time: '13:30', title: '【上車】動物園南站搭貓纜往貓空', category: '交通', map: '', note: '從園內「動物園南站」直接搭往「貓空站」，建議事前預約水晶車廂。', completed: false },
+          { id: 'mz-7', day: 1, time: '14:00', title: '貓空漫遊喝茶', category: '景點', map: '', note: '抵達終點站，雨天可直接進入景觀餐廳看雲霧。', completed: false },
+          { id: 'mz-8', day: 1, time: '16:00', title: '龍門客棧吃桶仔雞', category: '美食', map: '', note: '招牌茶油麵線、喝鐵觀音、吃桶仔雞。貓空站出站步行約 5 分鐘，週日建議訂位。', completed: false },
+          { id: 'mz-9', day: 1, time: '18:00', title: '【下車】搭纜車下山看台北 101 夜景', category: '交通', map: '', note: '由「貓空站」搭往「動物園站」，沿途欣賞市區夜景。', completed: false },
+          { id: 'mz-10', day: 1, time: '18:30', title: '叫 Uber / 計程車回機廠停車場', category: '交通', map: '', note: '關鍵：在貓纜站前直接叫車回停車場取車，完全不用擠捷運！', completed: false },
+          { id: 'mz-11', day: 1, time: '19:30', title: '（加碼夜衝）九份老街阿柑姨芋圓', category: '美食', map: '', note: '體力還夠的話直衝九份吃阿柑姨芋圓！', completed: false }
+        ]
+      },
+
+      'taichung_1050306': {
+        tabLabel: '🧋 1050306台中',
+        title: '走走｜台中 3天2夜美食 ＆ 新海洋館',
+        dateBadge: '🦴 03/06 – 03/08 ・ 3天2夜',
+        bookingHeader: '台中飯店 ＆ 必做還願備忘',
+        bookingSub: '點擊展開/收合・內附飯店與樂成宮地圖',
+        bookingsHtml: `
+          <div class="rounded-2xl border-2 border-[#232830] bg-[#E4E8EC] p-3.5 space-y-2 shadow-neo-sm md:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-block text-xs font-extrabold text-[#E4E8EC] bg-[#39414D] px-2.5 py-1 rounded-lg">🏨 台中飯店（已訂位 V）</span>
+              <a href="https://maps.app.goo.gl/jGNiS7YJABoLsJtL6" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#E4E8EC] bg-[#566C7E] hover:bg-[#465A6A] border-2 border-[#232830] px-3 py-1.5 rounded-xl">
+                <i class="fa-solid fa-map-location-dot"></i> 開啟飯店地圖
+              </a>
+            </div>
+            <div class="text-xs font-semibold text-[#353D47] bg-[#DCE0E5] p-2.5 rounded-xl border-2 border-[#B0B8C2]">
+              備註：必做，1天/2天？帶小蔥？
+            </div>
+          </div>
+        `,
+        days: {
+          1: { tab: 'Day 1', label: 'Day 1', date: '03/06', title: '桃園吃東西上路 ➔ 虎爺＋樂成宮還願 ➔ Check-in ➔ 茶六' },
+          2: { tab: 'Day 2', label: 'Day 2', date: '03/07', title: '暹味泰式 ➔ 中友百貨＋八曜 ➔ 一中街＋八曜 ➔ 勤美散步' },
+          3: { tab: 'Day 3', label: 'Day 3', date: '03/08', title: '早安有喜 ➔ 小佐お茶作 ➔ 台中海洋館 ➔ 小云滇' },
+          4: { tab: '📌 口袋美食景點', label: '口袋名單', date: '備選', title: '黃家園蒸餃、平禄壽司、望高寮、苗栗順遊清單' }
+        },
+        items: [
+          { id: 'tc-1', day: 1, time: '出發', title: '在桃園吃點東西然後上路', category: '交通', map: '', note: '填飽肚子南下台中。', completed: false },
+          { id: 'tc-2', day: 1, time: '下午', title: '虎爺 ＋ 樂成宮還願', category: '景點', map: 'https://maps.app.goo.gl/L9d4f6Dw9AczaV1i8', note: '06:30–22:00｜必做！順便去逛旱溪夜市？', completed: false },
+          { id: 'tc-3', day: 1, time: '傍晚', title: 'Check In 旅館', category: '住宿', map: 'https://maps.app.goo.gl/jGNiS7YJABoLsJtL6', note: '已訂位，先放行李休息。', completed: false },
+          { id: 'tc-4', day: 1, time: '19:15', title: '茶六燒肉堂（07:15 已訂位）', category: '美食', map: 'https://maps.app.goo.gl/r9reReymH5X8AQeZ8', note: '營業到凌晨都有，已訂位 V！', completed: false },
+          { id: 'tc-5', day: 2, time: '午餐', title: '暹味泰式料理', category: '美食', map: 'https://maps.app.goo.gl/T6TnnPY6nkKGqCwFA', note: '11:00–20:00（有午休），道地泰式。', completed: false },
+          { id: 'tc-6', day: 2, time: '下午', title: '中友百貨 ＋ 八曜和茶', category: '景點', map: '', note: '逛百貨順便喝八曜！', completed: false },
+          { id: 'tc-7', day: 2, time: '傍晚', title: '一中街商圈 ＋ 八曜和茶', category: '美食', map: '', note: '一中街小吃繼續喝八曜。', completed: false },
+          { id: 'tc-8', day: 2, time: '晚上', title: '勤美誠品綠園道散步', category: '景點', map: '', note: '飯後吹風散步看街頭藝人。', completed: false },
+          { id: 'tc-9', day: 3, time: '早餐', title: '早安有喜', category: '美食', map: 'https://maps.app.goo.gl/Lg6phyXigKL8kfWDA', note: '06:20–14:00，豐盛早餐。', completed: false },
+          { id: 'tc-10', day: 3, time: '飲料', title: '小佐お茶作', category: '美食', map: '', note: '日式文青手搖飲。', completed: false },
+          { id: 'tc-11', day: 3, time: '下午', title: '台中海洋館（2025 新開）', category: '景點', map: 'https://share.google/p4rJzdd4szIfapP6C', note: '09:00–18:00，2025 全新開幕必逛！', completed: false },
+          { id: 'tc-12', day: 3, time: '晚餐', title: '小云滇米線', category: '美食', map: '', note: '雲南特色米線料理。', completed: false },
+          { id: 'tc-13', day: 4, time: '口袋名單', title: '黃家園蒸餃館', category: '口袋', map: 'https://maps.app.goo.gl/dvxRCZKoNyAJ7K8R6', note: '10:30–20:00（有午休），好吃炒飯、六日休。', completed: false },
+          { id: 'tc-14', day: 4, time: '口袋名單', title: '平禄壽司（已訂位 V）', category: '口袋', map: 'https://maps.app.goo.gl/6dexHxXCi3LNeySA9', note: '11:00–20:30，新幹線送餐迴轉壽司。', completed: false },
+          { id: 'tc-15', day: 4, time: '口袋名單', title: '第五市場早餐 / 升龍拉麵 / 吉合製茶', category: '口袋', map: 'https://maps.app.goo.gl/RzJDssiM73KMogVY7', note: '第五市場 07:00–13:00｜升龍拉麵 17:30–21:00（附近還有升龍軒）｜吉合製茶 10:30–21:00。', completed: false },
+          { id: 'tc-16', day: 4, time: '口袋名單', title: '望高寮夜景', category: '口袋', map: 'https://maps.app.goo.gl/odk5RBS7rb2qwN9u6', note: '台中經典百萬夜景。', completed: false },
+          { id: 'tc-17', day: 4, time: '口袋名單', title: '苗栗順遊：火炎山 / 龍鳳漁港', category: '口袋', map: 'https://maps.app.goo.gl/oAT3WztC92qXtY977', note: '火炎山好像有點 hardcore｜龍鳳漁港看夕陽。', completed: false }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = 'zouzou_multi_trips_dog_v1';
+    let savedState = {}; // { [tripId]: itemsArray }
+    let currentTripId = 'okinawa_1060128';
+    let currentDayFilter = 1;
+    let editingNoteId = null;
+
+    function getCurrentTrip() {
+      return TRIPS_DB[currentTripId];
+    }
+
+    function getCurrentItems() {
+      return savedState[currentTripId] || [];
+    }
+
+    // 初始化讀取資料
+    function initData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          savedState = JSON.parse(raw);
+        }
+      } catch (e) {
+        savedState = {};
+      }
+
+      // 確保每個分頁都有初始資料
+      Object.keys(TRIPS_DB).forEach(tid => {
+        if (!savedState[tid] || !Array.isArray(savedState[tid])) {
+          savedState[tid] = JSON.parse(JSON.stringify(TRIPS_DB[tid].items));
+        }
+      });
+      saveToStorage();
+      switchTrip('okinawa_1060128', false);
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+      } catch (e) {
+        console.warn('無法儲存至 localStorage', e);
+      }
+    }
+
+    // 切換不同「走走」分頁
+    function switchTrip(tripId, showNotify = true) {
+      if (!TRIPS_DB[tripId]) return;
+      currentTripId = tripId;
+      editingNoteId = null;
+
+      const trip = getCurrentTrip();
+      const dayKeys = Object.keys(trip.days).map(Number).sort((a, b) => a - b);
+      currentDayFilter = dayKeys[0] || 1;
+
+      // 更新頂部標題與重要資訊卡
+      document.getElementById('header-date-badge').textContent = trip.dateBadge;
+      document.getElementById('header-main-title').textContent = trip.title;
+      document.getElementById('booking-header-title').textContent = trip.bookingHeader;
+      document.getElementById('booking-header-sub').textContent = trip.bookingSub;
+      document.getElementById('booking-content').innerHTML = trip.bookingsHtml;
+
+      // 同步更新 Modal 的天數下拉選單
+      const itemDaySelect = document.getElementById('item-day');
+      itemDaySelect.innerHTML = dayKeys.map(d =>
+        `<option value="${d}">${trip.days[d].tab} (${trip.days[d].date})</option>`
+      ).join('');
+
+      renderTripTabs();
+      renderDayTabs();
+      renderItinerary();
+
+      if (showNotify) {
+        showToast(`汪！已切換至「${trip.tabLabel}」`, '🗂️');
+      }
+    }
+
+    // 渲染頂部 7 趟旅程分頁列
+    function renderTripTabs() {
+      const container = document.getElementById('trip-tabs');
+      container.innerHTML = Object.keys(TRIPS_DB).map(tid => {
+        const trip = TRIPS_DB[tid];
+        const isActive = tid === currentTripId;
+        return `
+          <button onclick="switchTrip('${tid}')"
+            class="px-3.5 py-2 rounded-2xl text-xs font-black border-2 border-[#232830] whitespace-nowrap transition-all shrink-0 ${
+              isActive
+                ? 'bg-[#566C7E] text-[#E4E8EC] shadow-neo-dark -translate-y-0.5'
+                : 'bg-[#DCE0E5] text-[#232830] hover:bg-[#C4CBD3]'
+            }">
+            ${trip.tabLabel}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Toast 訊息提示
+    let toastTimer = null;
+    function showToast(msg, emoji = '🐾') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-emoji').textContent = emoji;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    // 一鍵複製文字
+    function copyText(text, successMsg) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || '汪！已複製到剪貼簿', '🦴');
+      } catch (err) {
+        showToast('複製失敗，請手動選取', '🐶');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // 收合/展開重要資訊
+    let bookingsExpanded = true;
+    function toggleBookings() {
+      bookingsExpanded = !bookingsExpanded;
+      const content = document.getElementById('booking-content');
+      const chevron = document.getElementById('booking-chevron');
+      if (bookingsExpanded) {
+        content.classList.remove('hidden');
+        chevron.style.transform = 'rotate(0deg)';
+      } else {
+        content.classList.add('hidden');
+        chevron.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // 渲染分天頁籤（已移除「全部5天」，僅顯示單天頁籤讓頁面俐落不冗長）
+    function renderDayTabs() {
+      const container = document.getElementById('day-tabs');
+      const trip = getCurrentTrip();
+      const dayKeys = Object.keys(trip.days).map(Number).sort((a, b) => a - b);
+
+      container.innerHTML = dayKeys.map(d => {
+        const isActive = currentDayFilter === d;
+        return `
+          <button onclick="selectDay(${d})"
+            class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black border-2 border-[#232830] whitespace-nowrap transition-all shrink-0 ${
+              isActive
+                ? 'bg-[#2B313A] text-[#9EB0C0] shadow-neo-sm -translate-y-0.5'
+                : 'bg-[#E4E8EC] text-[#232830] hover:bg-[#C4CBD3]'
+            }">
+            ${trip.days[d].tab}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDay(dayId) {
+      currentDayFilter = dayId;
+      renderDayTabs();
+      renderItinerary();
+    }
+
+    // 更新當前旅程踩點進度
+    function updateProgress() {
+      const items = getCurrentItems();
+      const total = items.length;
+      const completed = items.filter(i => i.completed).length;
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+      document.getElementById('total-count').textContent = total;
+      document.getElementById('completed-count').textContent = completed;
+      document.getElementById('progress-percent').textContent = percent + '%';
+    }
+
+    // 切換打勾完成狀態
+    function toggleComplete(id) {
+      const item = getCurrentItems().find(i => i.id === id);
+      if (item) {
+        item.completed = !item.completed;
+        saveToStorage();
+        renderItinerary();
+        if (item.completed) {
+          showToast(`完成踩點：${item.title}`, '🐾');
+        }
+      }
+    }
+
+    // 行內編輯備註
+    function startEditNote(id) {
+      editingNoteId = id;
+      renderItinerary();
+      setTimeout(() => {
+        const textarea = document.getElementById(`inline-note-${id}`);
+        if (textarea) textarea.focus();
+      }, 30);
+    }
+
+    function saveInlineNote(id) {
+      const textarea = document.getElementById(`inline-note-${id}`);
+      const item = getCurrentItems().find(i => i.id === id);
+      if (item && textarea) {
+        item.note = textarea.value.trim();
+        saveToStorage();
+        showToast('已儲存討論備註', '✏️');
+      }
+      editingNoteId = null;
+      renderItinerary();
+    }
+
+    function cancelInlineNote() {
+      editingNoteId = null;
+      renderItinerary();
+    }
+
+    // 刪除項目
+    function deleteItem(id) {
+      const items = getCurrentItems();
+      const item = items.find(i => i.id === id);
+      savedState[currentTripId] = items.filter(i => i.id !== id);
+      saveToStorage();
+      renderItinerary();
+      if (item) {
+        showToast(`已移除：${item.title}`, '🗑️');
+      }
+    }
+
+    // HTML 跳脫防 XSS
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 渲染單日時間軸行程列表
+    function renderItinerary() {
+      updateProgress();
+      const container = document.getElementById('itinerary-container');
+      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+      const catFilter = document.getElementById('category-filter').value;
+      const trip = getCurrentTrip();
+      const items = getCurrentItems();
+
+      const filtered = items.filter(item => {
+        if (item.day !== currentDayFilter) return false;
+        if (catFilter !== 'ALL' && item.category !== catFilter) return false;
+        if (keyword) {
+          const matchTitle = item.title.toLowerCase().includes(keyword);
+          const matchNote = (item.note || '').toLowerCase().includes(keyword);
+          const matchTime = (item.time || '').toLowerCase().includes(keyword);
+          if (!matchTitle && !matchNote && !matchTime) return false;
+        }
+        return true;
+      });
+
+      const meta = trip.days[currentDayFilter] || { label: `Day ${currentDayFilter}`, date: '', title: '行程規劃' };
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-[#E4E8EC] rounded-3xl border-[3px] border-[#232830] shadow-neo p-8 text-center space-y-2">
+            <div class="text-4xl">🐶</div>
+            <h3 class="font-black text-[#232830] text-base">汪？這一天沒有符合條件的項目</h3>
+            <p class="text-xs font-semibold text-[#545D68]">試著清除搜尋關鍵字、切換分類，或點擊上方「新增行程項目」吧！</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-3.5">
+          <!-- 每日標題橫幅 -->
+          <div class="bg-[#2B313A] text-[#E4E8EC] rounded-2xl border-[3px] border-[#232830] shadow-neo-sky px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+            <div class="flex items-center gap-2.5">
+              <span class="bg-[#8B9EB0] text-[#232830] border-2 border-[#232830] px-2.5 py-0.5 rounded-xl text-xs font-black shrink-0">
+                ${meta.label}・${meta.date}
+              </span>
+              <h3 class="font-black text-sm sm:text-base text-[#E4E8EC]">${meta.title}</h3>
+            </div>
+            <span class="text-xs font-bold text-[#9EB0C0] shrink-0">共 ${filtered.length} 個站點</span>
+          </div>
+
+          <!-- 時間軸卡片列表 -->
+          <div class="relative pl-6 sm:pl-7 space-y-3.5 before:content-[''] before:absolute before:left-[11px] sm:before:left-[13px] before:top-3 before:bottom-3 before:w-[3px] before:bg-[#566C7E] before:rounded-full">
+            ${filtered.map(item => {
+              const style = CATEGORY_STYLES[item.category] || CATEGORY_STYLES['景點'];
+              const isEditingNote = editingNoteId === item.id;
+
+              return `
+                <div class="relative bg-[#E4E8EC] rounded-2xl border-[3px] border-[#232830] p-3.5 sm:p-4 transition-all ${
+                  item.completed ? 'opacity-70 bg-[#DCE0E5]' : 'shadow-neo-sm'
+                }">
+                  <!-- 左側時間軸腳印圓點 -->
+                  <button onclick="toggleComplete('${item.id}')" title="點擊標記完成/未完成"
+                    class="absolute -left-[25px] sm:-left-[27px] top-4 w-6 h-6 rounded-full border-2 border-[#232830] flex items-center justify-center text-[11px] font-black transition-transform active:scale-90 ${
+                      item.completed ? 'bg-[#566C7E] text-[#E4E8EC]' : 'bg-[#DCE0E5] text-[#232830] hover:bg-[#8B9EB0]'
+                    }">
+                    ${item.completed ? '🐾' : '•'}
+                  </button>
+
+                  <!-- 卡片頂部：時間 + 分類徽章 + 編輯/刪除操作 -->
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-xs font-black px-2.5 py-1 rounded-xl bg-[#2B313A] text-[#E4E8EC]">
+                        <i class="fa-regular fa-clock mr-1 text-[#9EB0C0]"></i>${escapeHtml(item.time)}
+                      </span>
+                      <span class="text-xs font-extrabold px-2.5 py-1 rounded-xl border ${style.border} ${style.bg} ${style.text}">
+                        <i class="fa-solid ${style.icon} mr-1"></i>${escapeHtml(item.category)}
+                      </span>
+                    </div>
+
+                    <div class="flex items-center gap-1.5">
+                      <button onclick="openItemModal('${item.id}')" title="編輯此項目"
+                        class="w-8 h-8 rounded-xl bg-[#DCE0E5] hover:bg-[#C4CBD3] border-2 border-[#232830] text-[#232830] flex items-center justify-center text-xs transition-colors">
+                        <i class="fa-solid fa-pen"></i>
+                      </button>
+                      <button onclick="deleteItem('${item.id}')" title="刪除此項目"
+                        class="w-8 h-8 rounded-xl bg-[#DCE0E5] hover:bg-[#B0B8C2] border-2 border-[#232830] text-[#353D47] flex items-center justify-center text-xs transition-colors">
+                        <i class="fa-solid fa-trash-can"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- 行程主標題 -->
+                  <div onclick="toggleComplete('${item.id}')" class="cursor-pointer select-none mb-2.5">
+                    <h4 class="text-base sm:text-lg font-black text-[#232830] leading-snug ${item.completed ? 'line-through text-[#545D68]' : ''}">
+                      ${escapeHtml(item.title)}
+                    </h4>
+                  </div>
+
+                  <!-- 討論備註區塊 -->
+                  <div class="mb-3">
+                    ${
+                      isEditingNote
+                        ? `<div class="space-y-2 bg-[#DCE0E5] p-2.5 rounded-xl border-2 border-[#566C7E]">
+                            <textarea id="inline-note-${item.id}" rows="2" class="w-full text-xs sm:text-sm font-semibold text-[#232830] bg-[#E4E8EC] border-2 border-[#232830] rounded-lg p-2 focus:outline-none">${escapeHtml(item.note || '')}</textarea>
+                            <div class="flex justify-end gap-2">
+                              <button onclick="cancelInlineNote()" class="px-3 py-1 text-xs font-extrabold text-[#232830] bg-[#E4E8EC] border border-[#232830] rounded-lg">取消</button>
+                              <button onclick="saveInlineNote('${item.id}')" class="px-3 py-1 text-xs font-extrabold text-[#E4E8EC] bg-[#566C7E] border border-[#232830] rounded-lg">儲存備註</button>
+                            </div>
+                          </div>`
+                        : `<div onclick="startEditNote('${item.id}')" title="點擊直接編輯討論備註"
+                            class="cursor-pointer group bg-[#DCE0E5]/85 hover:bg-[#D5DAE0] border-2 border-dashed border-[#8C949E] rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-[#353D47] flex items-start justify-between gap-2 transition-colors">
+                            <div class="flex items-start gap-2">
+                              <span class="shrink-0 mt-0.5">💬</span>
+                              <span>${item.note ? escapeHtml(item.note) : '<span class="text-[#6C7580] italic">點擊這裡新增討論備註...</span>'}</span>
+                            </div>
+                            <i class="fa-solid fa-pen-to-square text-[#566C7E] opacity-60 group-hover:opacity-100 mt-0.5 shrink-0"></i>
+                          </div>`
+                    }
+                  </div>
+
+                  <!-- 底部操作按鈕列 -->
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button onclick="toggleComplete('${item.id}')"
+                      class="px-3 py-2 rounded-xl text-xs font-extrabold border-2 border-[#232830] transition-colors flex items-center gap-1.5 ${
+                        item.completed
+                          ? 'bg-[#566C7E] text-[#E4E8EC]'
+                          : 'bg-[#DCE0E5] hover:bg-[#C4CBD3] text-[#232830]'
+                      }">
+                      <span>${item.completed ? '🐾 已踩點完成' : '⬜ 標記已去過'}</span>
+                    </button>
+
+                    ${
+                      item.map
+                        ? `<a href="${escapeHtml(item.map)}" target="_blank" rel="noopener noreferrer"
+                            class="px-3.5 py-2 rounded-xl text-xs font-extrabold text-[#E4E8EC] bg-[#39414D] hover:bg-[#232830] border-2 border-[#232830] transition-colors inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-[#9EB0C0]"></i>
+                            <span>開啟 Google 地圖</span>
+                          </a>`
+                        : ''
+                    }
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 開啟新增/編輯 Modal
+    function openItemModal(editId = null) {
+      const modal = document.getElementById('item-modal');
+      const titleEl = document.getElementById('modal-title');
+      const idInput = document.getElementById('edit-item-id');
+      const dayInput = document.getElementById('item-day');
+      const catInput = document.getElementById('item-category');
+      const timeInput = document.getElementById('item-time');
+      const nameInput = document.getElementById('item-title');
+      const mapInput = document.getElementById('item-map');
+      const noteInput = document.getElementById('item-note');
+
+      if (editId) {
+        const item = getCurrentItems().find(i => i.id === editId);
+        if (!item) return;
+        titleEl.innerHTML = '<span>✏️</span><span>編輯行程項目</span>';
+        idInput.value = item.id;
+        dayInput.value = item.day;
+        catInput.value = item.category;
+        timeInput.value = item.time;
+        nameInput.value = item.title;
+        mapInput.value = item.map || '';
+        noteInput.value = item.note || '';
+      } else {
+        titleEl.innerHTML = '<span>🐾</span><span>新增行程項目</span>';
+        idInput.value = '';
+        dayInput.value = currentDayFilter;
+        catInput.value = '景點';
+        timeInput.value = '';
+        nameInput.value = '';
+        mapInput.value = '';
+        noteInput.value = '';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeItemModal() {
+      const modal = document.getElementById('item-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-item-id').value;
+      const day = parseInt(document.getElementById('item-day').value, 10);
+      const category = document.getElementById('item-category').value;
+      const time = document.getElementById('item-time').value.trim();
+      const title = document.getElementById('item-title').value.trim();
+      const map = document.getElementById('item-map').value.trim();
+      const note = document.getElementById('item-note').value.trim();
+
+      if (!title) return;
+
+      const items = getCurrentItems();
+      if (editId) {
+        const idx = items.findIndex(i => i.id === editId);
+        if (idx !== -1) {
+          items[idx] = { ...items[idx], day, category, time, title, map, note };
+          showToast('汪！已更新行程內容', '🐾');
+        }
+      } else {
+        items.push({
+          id: 'custom-' + Date.now(),
+          day,
+          time: time || '彈性時間',
+          title,
+          category,
+          map,
+          note,
+          completed: false
+        });
+        showToast('汪！已新增至行程表', '🦴');
+      }
+
+      currentDayFilter = day;
+      saveToStorage();
+      closeItemModal();
+      renderDayTabs();
+      renderItinerary();
+    }
+
+    // 重置確認 Modal
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      savedState[currentTripId] = JSON.parse(JSON.stringify(TRIPS_DB[currentTripId].items));
+      saveToStorage();
+      closeResetModal();
+      renderItinerary();
+      showToast('已重置此旅程為預設資料', '🐶');
+    }
+
+    // 啟動初始化
+    window.addEventListener('DOMContentLoaded', initData);
+  </script>
+</body>
+</html>
